@@ -84,7 +84,7 @@ const apiInput=document.getElementById('apiBase');
 const loginStatus=document.getElementById('ownerLoginStatus');
 const syncStatus=document.getElementById('syncStatus');
 apiInput.value=localStorage.getItem(API_CONFIG_KEY)||'';
-function apiBase(){return String(apiInput.value||'').trim().replace(/\\/+$/,'')}
+function apiBase(){return String(apiInput.value||'').trim().replace(/\/+$/,'')}
 async function apiRequest(path,options={}){const token=sessionStorage.getItem(ADMIN_SESSION_KEY)||'';const headers={'Content-Type':'application/json',...(options.headers||{})};if(token)headers.Authorization='Bearer '+token;const response=await fetch(apiBase()+path,{...options,headers});let body={};try{body=await response.json()}catch{}if(!response.ok)throw new Error(body.error||('HTTP '+response.status));return body}
 function showAdmin(){document.getElementById('adminLoginPanelMount').style.display='none';workspaceMount.style.display='block';workspace.style.display='block';fillSectors()}
 function showLogin(message=''){document.getElementById('adminLoginPanelMount').style.display='block';workspaceMount.style.display='none';workspace.style.display='none';loginStatus.textContent=message}
